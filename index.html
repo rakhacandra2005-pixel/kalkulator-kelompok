@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Otomatis - Tugas Kelompok</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: var(--card);
+      width: 100%;
+      max-width: 440px;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+    h1 { font-size: 1.4rem; margin-bottom: 6px; color: var(--primary); }
+    p.subtitle { font-size: 0.9rem; color: var(--muted); margin-bottom: 20px; }
+    .form-group { margin-bottom: 15px; }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    input:focus { outline: none; border-color: var(--primary); }
+    .btn-group { display: flex; gap: 10px; margin-top: 10px; }
+    button {
+      flex: 1;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-calc { background: var(--primary); color: #fff; }
+    .btn-calc:hover { background: var(--primary-hover); }
+    .btn-reset { background: #e2e8f0; color: var(--text); }
+    .btn-reset:hover { background: #cbd5e1; }
+    .result-box {
+      margin-top: 22px;
+      padding: 16px;
+      background: #eff6ff;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      display: none;
+    }
+    .result-box.show { display: block; }
+    .result-label { font-size: 0.85rem; color: var(--muted); }
+    .result-value { font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 4px; }
+    .result-detail { font-size: 0.85rem; margin-top: 6px; color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- UBAH JUDUL & DESKRIPSI SESUAI TEMA KELOMPOK -->
+    <h1>Kalkulator Perhitungan Otomatis</h1>
+    <p class="subtitle">Masukkan data di bawah untuk menghitung hasil secara langsung.</p>
+
+    <form id="calcForm">
+      <div class="form-group">
+        <label for="angka1">Input Data 1 (Contoh: Nilai Tugas / Harga)</label>
+        <input type="number" id="angka1" step="any" placeholder="Masukkan angka..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="angka2">Input Data 2 (Contoh: Nilai UTS / Jumlah)</label>
+        <input type="number" id="angka2" step="any" placeholder="Masukkan angka..." required />
+      </div>
+
+      <div class="form-group">
+        <label for="angka3">Input Data 3 (Contoh: Nilai UAS / Diskon %)</label>
+        <input type="number" id="angka3" step="any" placeholder="Masukkan angka..." required />
+      </div>
+
+      <div class="btn-group">
+        <button type="submit" class="btn-calc">Hitung Sekarang</button>
+        <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+      </div>
+    </form>
+
+    <!-- AREA TAMPILAN HASIL -->
+    <div id="resultBox" class="result-box">
+      <div class="result-label">Hasil Perhitungan:</div>
+      <div id="resultValue" class="result-value">0</div>
+      <div id="resultDetail" class="result-detail"></div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('calcForm');
+    const resultBox = document.getElementById('resultBox');
+    const resultValue = document.getElementById('resultValue');
+    const resultDetail = document.getElementById('resultDetail');
+
+    // Fungsi hitung otomatis saat tombol ditekan ATAU saat angka diketik
+    function prosesHitung() {
+      const a = parseFloat(document.getElementById('angka1').value) || 0;
+      const b = parseFloat(document.getElementById('angka2').value) || 0;
+      const c = parseFloat(document.getElementById('angka3').value) || 0;
+
+      // UBAH RUMUS DI SINI SESUAI TEMA KELOMPOK
+      // Contoh rumus rata-rata tertimbang:
+      const total = (a * 0.3) + (b * 0.3) + (c * 0.4);
+
+      resultValue.textContent = total.toLocaleString('id-ID', { maximumFractionDigits: 2 });
+      resultDetail.textContent = `Rincian input: ${a}, ${b}, dan ${c}`;
+      resultBox.classList.add('show');
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); // Mencegah halaman reload
+      prosesHitung();
+    });
+
+    // Bonus: Hitung real-time saat mengetik angka
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', () => {
+        if (document.getElementById('angka1').value !== '') prosesHitung();
+      });
+    });
+
+    function resetForm() {
+      form.reset();
+      resultBox.classList.remove('show');
+    }
+  </script>
+</body>
+</html>
